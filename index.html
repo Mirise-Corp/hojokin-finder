@@ -1952,7 +1952,6 @@ function filterCategory(cat, el) {
 
 function applyFilters() {
   const cards = document.querySelectorAll('.card[data-status]');
-  let visible = 0;
   cards.forEach(card => {
     const st   = card.getAttribute('data-status');
     const cats = (card.getAttribute('data-cat') || '').split(' ');
@@ -1960,12 +1959,10 @@ function applyFilters() {
     const catOk    = currentCat === 'all' || cats.includes(currentCat);
     if (statusOk && catOk) {
       card.removeAttribute('data-hidden');
-      visible++;
     } else {
       card.setAttribute('data-hidden', 'true');
     }
   });
-  document.getElementById('visibleCount').textContent = visible;
 
   // セクションラベルの表示/非表示
   const subsidyVisible = [...document.querySelectorAll('.card.type-subsidy:not([data-hidden="true"])')].length;
@@ -1994,7 +1991,7 @@ window.addEventListener('DOMContentLoaded', function() {
   if (!card) return;
   // 全ステータスフィルターを「すべて」に戻してカードを表示
   document.querySelectorAll('.status-tab').forEach(t => t.classList.remove('active'));
-  const allTab = document.querySelector('.status-tab[data-status="all"]');
+  const allTab = document.querySelector('.status-tab.all');
   if (allTab) allTab.classList.add('active');
   document.querySelectorAll('.card').forEach(c => c.style.display = '');
   document.getElementById('divider-grant').style.display = '';
