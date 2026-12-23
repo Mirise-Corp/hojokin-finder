@@ -241,6 +241,23 @@
     padding: 0 14px 10px;
     font-size: 15px; color: #444; line-height: 1.6;
   }
+  /* 解説動画（VIDEO_DATA から自動生成） */
+  .card-video { margin: 0 14px 10px; }
+  .video-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 12px; border-radius: 8px;
+    background: #fff; border: 1.5px solid #e53935; color: #d32f2f;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+  }
+  .video-meta { font-size: 13px; color: #888; margin-top: 4px; line-height: 1.4; }
+  .video-ind { margin-top: 6px; font-size: 15px; }
+  .video-ind summary { cursor: pointer; color: #d32f2f; font-weight: 600; padding: 4px 0; }
+  .video-ind-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .video-ind-list a {
+    display: block; padding: 7px 8px; border-radius: 6px;
+    background: #fff5f5; border: 1px solid #f5c6c6; color: #c62828;
+    font-size: 14px; text-decoration: none; text-align: center;
+  }
   .card-amount {
     margin: 0 14px 10px;
     background: #f6faf7; border: 1px solid #d5edd8;
@@ -376,7 +393,7 @@
 <div class="header-icon">🏛️</div>
 <div>
 <h1>国の補助金・助成金を探す</h1>
-<div class="header-sub">補助金11件・助成金6件 ｜ 更新日：2026/12/18</div>
+<div class="header-sub">補助金11件・助成金6件 ｜ 更新日：2026/12/23</div>
 </div>
 </div>
 </div>
@@ -1934,6 +1951,165 @@
 <div style="height:60px;"></div>
 </div>
 <button class="fab" onclick="scrollToTop()">⬆ トップへ戻る</button>
+<!-- 解説動画のデータ：毎週水曜に定時タスク update-hojokin-videos が「配信動画URL履歴.xlsx」から自動で書き換える（手で編集しない） -->
+<!-- VIDEO-DATA-START -->
+<script>
+const VIDEO_DATA = {
+ "65over": {
+  "date": "2026-12-16",
+  "title": "65歳超雇用推進助成金",
+  "common": "https://youtu.be/G3cpvhLd8zA",
+  "industries": []
+ },
+ "career": {
+  "date": "2026-12-02",
+  "title": "キャリアアップ助成金",
+  "common": "https://youtu.be/WfFWlUEAnzU",
+  "industries": []
+ },
+ "it": {
+  "date": "2026-12-23",
+  "title": "デジタル化・AI導入補助金",
+  "common": "https://youtu.be/1wUw9YsY2cc",
+  "industries": []
+ },
+ "jinzai": {
+  "date": "2026-10-21",
+  "title": "人材開発支援助成金",
+  "common": "https://youtu.be/Rc2c9w_XpsA",
+  "industries": []
+ },
+ "jizokuka": {
+  "date": "2026-10-14",
+  "title": "小規模事業者持続化補助金 第19回 採択事例",
+  "common": "https://youtu.be/d18VGxDyTXA",
+  "industries": [
+   [
+    "製造業",
+    "https://youtu.be/xJBnCNlXZSk"
+   ],
+   [
+    "建設業",
+    "https://youtu.be/_DwFDoxDLLI"
+   ],
+   [
+    "運送業",
+    "https://youtu.be/S-kKQRopJL0"
+   ],
+   [
+    "小売業",
+    "https://youtu.be/vL8X34Ynl4E"
+   ],
+   [
+    "飲食業",
+    "https://youtu.be/vVFvsNl9d1Q"
+   ],
+   [
+    "美容業",
+    "https://youtu.be/exjeK3sGh-k"
+   ],
+   [
+    "医療・介護",
+    "https://youtu.be/DsKiRoo-PYg"
+   ],
+   [
+    "宿泊業",
+    "https://youtu.be/R_2PhucowKo"
+   ],
+   [
+    "IT業",
+    "https://youtu.be/PjcyODfh46w"
+   ],
+   [
+    "サービス業",
+    "https://youtu.be/zafbh6O4Bhw"
+   ],
+   [
+    "農林水産業",
+    "https://youtu.be/HhpMp57HaM0"
+   ]
+  ]
+ },
+ "monodukuri-shin": {
+  "date": "2026-11-18",
+  "title": "ものづくり補助金 採択事例",
+  "common": "https://youtu.be/PZ19wau6H1I",
+  "industries": [
+   [
+    "製造業",
+    "https://youtu.be/kII-gkxc0WE"
+   ],
+   [
+    "建設業",
+    "https://youtu.be/hxXHEeBAtGI"
+   ]
+  ]
+ },
+ "shouryokuka": {
+  "date": "2026-11-25",
+  "title": "省力化投資補助金 第7回採択事例",
+  "common": "https://youtu.be/WE8pBjwKw7E",
+  "industries": [
+   [
+    "製造業",
+    "https://youtu.be/tIsCqPaD5rE"
+   ],
+   [
+    "建設業",
+    "https://youtu.be/ae08ER8FznQ"
+   ],
+   [
+    "運送業",
+    "https://youtu.be/vysf_HZ3gSk"
+   ],
+   [
+    "飲食業",
+    "https://youtu.be/SQvv8LlSjYE"
+   ],
+   [
+    "医療・介護",
+    "https://youtu.be/htSCF3LL7_g"
+   ],
+   [
+    "農林水産業",
+    "https://youtu.be/0G_UKNe9Law"
+   ]
+  ]
+ },
+ "shouryokuka-catalog": {
+  "date": "2026-11-04",
+  "title": "省力化投資補助金 カタログ型",
+  "common": "https://youtu.be/HHUJ6wOHN9c",
+  "industries": []
+ }
+};
+</script>
+<!-- VIDEO-DATA-END -->
+<script>
+// 解説動画ボタンを各カードの説明文の下に作る（データは上の VIDEO_DATA）
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function md(iso) { var p = iso.split('-'); return Number(p[1]) + '/' + Number(p[2]); }
+  var data = (typeof VIDEO_DATA === 'object' && VIDEO_DATA) ? VIDEO_DATA : {};
+  Object.keys(data).forEach(function (id) {
+    var v = data[id], card = document.getElementById(id);
+    var desc = card && card.querySelector('.card-desc');
+    if (!desc) return;
+    var inds = v.industries || [], html = '';
+    if (v.common) html += '<a class="video-btn" href="' + esc(v.common) + '" target="_blank" rel="noopener">▶ 解説動画を見る</a>';
+    html += '<div class="video-meta">' + md(v.date) + '配信「' + esc(v.title) + '」</div>';
+    if (inds.length) {
+      html += '<details class="video-ind"><summary>業種別の動画を見る（' + inds.length + '本）</summary><div class="video-ind-list">' +
+        inds.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">▶ ' + esc(x[0]) + '</a>'; }).join('') +
+        '</div></details>';
+    }
+    var box = document.createElement('div');
+    box.className = 'card-video';
+    box.innerHTML = html;
+    desc.insertAdjacentElement('afterend', box);
+  });
+})();
+</script>
 <script>
 let currentStatus = 'all';
 let currentCat    = 'all';
