@@ -253,7 +253,8 @@
   .video-row .video-btn { flex: 1; padding: 9px 6px; font-size: 15px; }
   .video-btn.ind { background: #d32f2f; color: #fff; border-color: #d32f2f; font-family: inherit; cursor: pointer; }
   .video-btn.ind.open { background: #fff; color: #d32f2f; }
-  .video-meta { font-size: 13px; color: #888; margin-top: 4px; line-height: 1.4; }
+  .video-head { font-size: 15px; font-weight: 700; color: #c62828; margin-bottom: 6px; line-height: 1.4; }
+  .video-head span { font-size: 13px; font-weight: 400; color: #888; margin-left: 6px; }
   .video-ind-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
   .video-ind-list[hidden] { display: none; }
   .video-ind-list a {
@@ -2098,19 +2099,20 @@ const VIDEO_DATA = {
     var v = data[id], card = document.getElementById(id);
     var desc = card && card.querySelector('.card-desc');
     if (!desc) return;
-    var inds = v.industries || [], html = '';
-    var common = v.common ? '<a class="video-btn" href="' + esc(v.common) + '" target="_blank" rel="noopener">▶ ' + (inds.length ? '全業種まとめ' : '解説動画を見る') + '</a>' : '';
+    var inds = v.industries || [];
+    // 見出し（動画のコーナーだと一目で分かるように、ボタンの上に置く）
+    var html = '<div class="video-head">🎬 解説動画<span>' + md(v.date) + '配信「' + esc(v.title) + '」</span></div>';
+    var common = v.common ? '<a class="video-btn" href="' + esc(v.common) + '" target="_blank" rel="noopener">▶ ' + (inds.length ? '全業種まとめ動画' : '解説動画を見る') + '</a>' : '';
     if (inds.length) {
       // 業種別がある制度は、同じ大きさのボタンを2つ並べる（業種別のボタンで一覧を開閉）
       html += '<div class="video-row">' + common +
-        '<button type="button" class="video-btn ind" aria-expanded="false">🏭 業種別の事例 ▼</button></div>' +
+        '<button type="button" class="video-btn ind" aria-expanded="false">🏭 業種別の動画 ▼</button></div>' +
         '<div class="video-ind-list" hidden>' +
         inds.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">▶ ' + esc(x[0]) + '</a>'; }).join('') +
         '</div>';
     } else {
       html += common;
     }
-    html += '<div class="video-meta">' + md(v.date) + '配信「' + esc(v.title) + '」' + (inds.length ? '・業種別' + inds.length + '本' : '') + '</div>';
     var box = document.createElement('div');
     box.className = 'card-video';
     box.innerHTML = html;
@@ -2121,7 +2123,7 @@ const VIDEO_DATA = {
         list.hidden = !open;
         indBtn.classList.toggle('open', open);
         indBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        indBtn.textContent = open ? '🏭 業種別を閉じる ▲' : '🏭 業種別の事例 ▼';
+        indBtn.textContent = open ? '🏭 業種別を閉じる ▲' : '🏭 業種別の動画 ▼';
       });
     }
     desc.insertAdjacentElement('afterend', box);
